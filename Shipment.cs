@@ -1,31 +1,40 @@
 using System;
+using System.Security.Cryptography.X509Certificates;
 
 namespace OOP_Session02
 {
-    internal abstract class Shipment
+    internal abstract partial class Shipment
     {
         public string trackingCode;
         public string description;
         public decimal weight;
         public int deliveryFee;
-       public abstract decimal EstimatedCost { get; }
+        public  static int TotalShipmentsCreated = 0;
+        public abstract decimal EstimatedCost { get; }
 
         public DeliveryAddress Destination { get; set; }
-
+        static Shipment()
+        {
+            Console.WriteLine("Shipment System Initialized");
+        }
         public Shipment(string trackingCode, string description, decimal weight,int deliveryFee, DeliveryAddress destination)
         {
             TrackingCode = trackingCode;
             Description = description;
             Weight = weight;
             DeliveryFee = deliveryFee;
-            Destination = destination;
+            Destination = destination; 
+            TotalShipmentsCreated++;
         }
 
         public Shipment(string trackingCode)
             : this(trackingCode, "Unknown", 1, 50, default)
         {
         }
-
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
+        }
         public string TrackingCode
         {
             get { return trackingCode; }
@@ -104,6 +113,28 @@ namespace OOP_Session02
 
         public abstract void PrintShipment();
         public abstract void TrackingStatus();
+        public Shipment CopyShipment()
+        {
+            TotalShipmentsCreated++;
+            return (Shipment)MemberwiseClone();
+        }
+        public Shipment ShallowCopy()
+        {
+            TotalShipmentsCreated++;
+            return (Shipment)MemberwiseClone();
+        }
+        public Shipment DeepCopy()
+        {
+            TotalShipmentsCreated++;
 
+            Shipment shipment = (Shipment)MemberwiseClone();
+
+
+            shipment.Destination = new DeliveryAddress(   Destination.City,  Destination.Street, Destination.BuildingNumber);
+
+
+            return shipment;
+        }
+        partial void OnTrackingStatusChanged(string newStatus);
     }
 }

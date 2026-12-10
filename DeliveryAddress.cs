@@ -1,7 +1,7 @@
 namespace OOP_Session02
 {
    
-    internal struct DeliveryAddress
+    internal class DeliveryAddress
     {
         public string City;
         public string Street;
