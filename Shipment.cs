@@ -83,10 +83,14 @@ namespace OOP_Session02
             }
         }
 
-        
-        
 
-       
+        public static string GetSummary(this Shipment shipment)
+        {
+            return $"Tracking Code: {shipment.TrackingCode}, Description: {shipment.Description}, Weight: {shipment.Weight},Cost: {shipment.EstimatedCost} ";
+
+        }
+
+
         public int UpdateDeliveryFee(decimal newFee)
         {
             if (newFee <= 0)
